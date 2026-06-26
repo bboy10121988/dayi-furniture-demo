@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大益家具 — 樸實的價格，更舒服的家</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f5efe4;        /* 暖奶油底 */
+    --cream-2:#ece2d1;      /* 略深奶油 */
+    --paper:#fbf7f0;        /* 卡片白 */
+    --ink:#332f28;          /* 暖墨字 */
+    --ink-2:#5c564b;        /* 次標 */
+    --clay:#b15c3f;         /* 陶土紅 accent */
+    --clay-deep:#8f482f;
+    --wood:#a3784f;         /* 胡桃木 */
+    --line:#d9cdb8;
+    --muted:#988f7c;
+    --serif:"Fraunces","Noto Serif TC",serif;
+    --song:"Noto Serif TC",serif;
+    --sans:"Noto Sans TC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);color:var(--ink);
+    font-family:var(--sans);font-weight:300;line-height:1.8;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 15% 12%, rgba(177,92,63,.05), transparent 42%),
+      radial-gradient(circle at 88% 85%, rgba(163,120,79,.06), transparent 45%);
+  }
+  ::selection{background:var(--clay);color:var(--cream)}
+  img{display:block}
+  a{text-decoration:none;color:inherit}
+
+  /* 公告條 */
+  .topbar{
+    background:var(--ink);color:var(--cream);
+    font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:.14em;
+    display:flex;justify-content:center;gap:30px;align-items:center;
+    padding:10px 16px;flex-wrap:wrap;
+  }
+  .topbar a{color:var(--cream)}
+  .topbar .ph{color:#e8b9a3;font-weight:500}
+  .topbar .dot{opacity:.4}
+
+  /* 導覽 */
+  header{position:sticky;top:0;z-index:60;background:rgba(245,239,228,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav{max-width:1280px;margin:0 auto;padding:18px 40px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:baseline;gap:11px}
+  .logo .cn{font-family:var(--song);font-weight:600;font-size:27px;letter-spacing:.16em}
+  .logo .en{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--wood);letter-spacing:.06em}
+  .menu{display:flex;gap:32px;list-style:none}
+  .menu a{font-family:var(--sans);font-weight:400;font-size:15.5px;letter-spacing:.08em;position:relative;padding-bottom:4px}
+  .menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--clay);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+  .menu a:hover{color:var(--clay)}
+  .menu a:hover::after{width:100%}
+  .nav-r{display:flex;align-items:center;gap:20px}
+  .nav-r .call{font-family:var(--serif);font-size:18px;color:var(--ink);letter-spacing:.02em;display:flex;align-items:center;gap:7px}
+  .nav-r .call b{font-weight:500}
+  .nav-r .cart{display:flex;align-items:center;gap:7px;font-family:var(--sans);font-size:15px}
+  .cart .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--clay);color:#fff;font-size:11px}
+
+  /* HERO */
+  .hero{max-width:1280px;margin:0 auto;padding:64px 40px 84px;display:grid;grid-template-columns:1fr 1.04fr;gap:56px;align-items:center}
+  .hero-copy .kicker{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--clay);letter-spacing:.02em;margin-bottom:22px;opacity:0;animation:rise .8s .1s forwards}
+  .hero-copy h1{font-family:var(--song);font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:1.18;letter-spacing:.04em;margin-bottom:26px}
+  .hero-copy h1 span{display:block;opacity:0;animation:rise .9s forwards}
+  .hero-copy h1 span:nth-child(1){animation-delay:.22s}
+  .hero-copy h1 span:nth-child(2){animation-delay:.36s}
+  .hero-copy h1 em{font-style:normal;color:var(--clay);position:relative}
+  .hero-copy h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.18em;background:rgba(177,92,63,.16);z-index:-1}
+  .hero-copy .desc{font-family:var(--sans);font-size:17px;line-height:2;color:var(--ink-2);max-width:38ch;margin-bottom:38px;opacity:0;animation:rise .9s .54s forwards}
+  .hero-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;opacity:0;animation:rise .9s .7s forwards}
+  .btn{font-family:var(--sans);font-weight:400;font-size:15.5px;letter-spacing:.08em;cursor:pointer;border:none;transition:.35s cubic-bezier(.2,.8,.2,1);display:inline-flex;align-items:center;gap:9px}
+  .btn-solid{background:var(--clay);color:#fff;padding:16px 34px;position:relative;overflow:hidden}
+  .btn-solid span{position:relative;z-index:2}
+  .btn-solid::before{content:"";position:absolute;inset:0;background:var(--clay-deep);transform:translateX(-101%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .btn-solid:hover::before{transform:translateX(0)}
+  .btn-ghost{color:var(--ink);padding:16px 10px;border-bottom:1.5px solid var(--ink)}
+  .btn-ghost:hover{color:var(--clay);border-color:var(--clay)}
+
+  .hero-art{position:relative;opacity:0;animation:fadeScale 1.2s .3s forwards}
+  .hero-art .ph{width:100%;aspect-ratio:5/4.4;object-fit:cover;border-radius:4px;box-shadow:0 40px 80px -50px rgba(51,47,40,.55)}
+  .hero-badge{
+    position:absolute;left:-22px;bottom:34px;background:var(--paper);
+    border:1px solid var(--line);padding:18px 22px;border-radius:4px;
+    box-shadow:0 20px 40px -28px rgba(51,47,40,.4);
+  }
+  .hero-badge .big{font-family:var(--serif);font-size:30px;color:var(--clay);line-height:1}
+  .hero-badge .sm{font-family:var(--sans);font-size:13px;color:var(--ink-2);letter-spacing:.1em;margin-top:6px}
+  .hero-art .est{
+    position:absolute;right:18px;top:18px;writing-mode:vertical-rl;
+    font-family:var(--song);font-size:13px;letter-spacing:.4em;color:rgba(255,255,255,.92);
+    text-shadow:0 1px 6px rgba(0,0,0,.4);
+  }
+
+  /* 分類選購 */
+  .sect-head{max-width:1280px;margin:88px auto 36px;padding:0 40px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+  .sect-head .idx{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--wood);letter-spacing:.06em}
+  .sect-head h2{font-family:var(--song);font-weight:500;font-size:34px;letter-spacing:.1em;margin-top:6px}
+  .sect-head .more{font-family:var(--sans);font-size:15px;border-bottom:1.5px solid var(--ink);padding-bottom:3px}
+  .sect-head .more:hover{color:var(--clay);border-color:var(--clay)}
+
+  .cats{max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .cat{position:relative;border-radius:4px;overflow:hidden;display:block;aspect-ratio:3/3.7}
+  .cat img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1);filter:saturate(.96)}
+  .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(40,34,28,.62),rgba(40,34,28,.05) 55%)}
+  .cat:hover img{transform:scale(1.07)}
+  .cat .label{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px;color:#fff}
+  .cat .label .t{font-family:var(--song);font-weight:500;font-size:23px;letter-spacing:.12em}
+  .cat .label .e{font-family:var(--serif);font-style:italic;font-size:13.5px;opacity:.85;margin-top:3px}
+  .cat .label .go{display:inline-block;margin-top:10px;font-size:13px;letter-spacing:.1em;opacity:0;transform:translateY(6px);transition:.4s}
+  .cat:hover .label .go{opacity:.95;transform:translateY(0)}
+
+  /* 精選商品 */
+  .prods{max-width:1280px;margin:0 auto;padding:0 40px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  .card{display:flex;flex-direction:column;opacity:0;transform:translateY(26px)}
+  .card.in{animation:rise .75s forwards}
+  .card-img{position:relative;aspect-ratio:4/4.3;border-radius:4px;overflow:hidden;background:var(--cream-2)}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1);filter:saturate(.96)}
+  .card:hover .card-img img{transform:scale(1.06)}
+  .card-img .badge{position:absolute;top:12px;left:12px;background:var(--clay);color:#fff;font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;padding:5px 11px;border-radius:2px}
+  .card-img .badge.soft{background:var(--ink)}
+  .card-img .add{position:absolute;left:12px;right:12px;bottom:12px;background:var(--ink);color:#fff;text-align:center;font-family:var(--sans);font-size:14px;letter-spacing:.14em;padding:13px;border-radius:3px;transform:translateY(calc(100% + 16px));transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .add{transform:translateY(0)}
+  .card-meta{padding:16px 2px 0}
+  .card-meta .cat-t{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--wood)}
+  .card-meta h3{font-family:var(--song);font-weight:400;font-size:20px;letter-spacing:.06em;margin:4px 0 7px}
+  .card-meta .spec{font-family:var(--sans);font-size:13.5px;color:var(--muted);letter-spacing:.04em}
+  .card-meta .price{font-family:var(--serif);font-size:22px;margin-top:11px;color:var(--ink)}
+  .card-meta .price .cur{font-size:13px;color:var(--muted);margin-right:3px}
+  .card-meta .price .old{font-size:14px;color:var(--muted);text-decoration:line-through;margin-left:9px}
+
+  /* 關於大益 */
+  .about{margin:104px 0;background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-in{max-width:1280px;margin:0 auto;padding:84px 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+  .about-art{position:relative}
+  .about-art img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:4px}
+  .about-art .seal{position:absolute;right:-20px;bottom:28px;width:96px;height:96px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--song);font-weight:500;font-size:15px;line-height:1.5;letter-spacing:.1em;box-shadow:0 16px 32px -18px var(--clay)}
+  .about-copy .idx{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--wood);letter-spacing:.06em}
+  .about-copy h2{font-family:var(--song);font-weight:500;font-size:clamp(28px,3.4vw,42px);letter-spacing:.08em;line-height:1.4;margin:10px 0 26px}
+  .about-copy p{font-family:var(--sans);font-size:16.5px;line-height:2.1;color:var(--ink-2);margin-bottom:18px;max-width:46ch}
+  .about-copy .sign{font-family:var(--song);font-size:18px;color:var(--ink);letter-spacing:.1em;margin-top:26px}
+  .about-copy .sign b{color:var(--clay);font-weight:500}
+
+  /* 為什麼選大益 */
+  .why{max-width:1280px;margin:104px auto;padding:0 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .why .item{text-align:left}
+  .why .no{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--clay);line-height:1}
+  .why .item h4{font-family:var(--song);font-weight:500;font-size:20px;letter-spacing:.08em;margin:16px 0 10px}
+  .why .item p{font-family:var(--sans);font-size:14.5px;line-height:1.95;color:var(--ink-2)}
+  .why .item{padding-top:22px;border-top:2px solid var(--ink)}
+
+  /* 來店 CTA */
+  .visit{background:var(--ink);color:var(--cream);text-align:center;padding:100px 40px;position:relative;overflow:hidden}
+  .visit::before{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(245,239,228,.1);border-radius:50%;top:-180px;right:-120px}
+  .visit .k{font-family:var(--serif);font-style:italic;font-size:18px;color:#e8b9a3;margin-bottom:18px;position:relative}
+  .visit h2{font-family:var(--song);font-weight:400;font-size:clamp(30px,4.2vw,52px);line-height:1.4;margin-bottom:18px;letter-spacing:.06em;position:relative}
+  .visit .ph{font-family:var(--serif);font-size:clamp(30px,4vw,46px);color:#fff;letter-spacing:.04em;margin:18px 0 8px;position:relative}
+  .visit .note{font-family:var(--sans);font-size:14.5px;color:rgba(245,239,228,.6);letter-spacing:.08em;margin-bottom:38px;position:relative}
+  .visit .btn-solid{background:var(--cream);color:var(--ink);position:relative}
+  .visit .btn-solid::before{background:var(--clay)}
+  .visit .btn-solid:hover span{color:#fff}
+
+  /* footer */
+  footer{max-width:1280px;margin:0 auto;padding:80px 40px 40px}
+  .foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px;border-bottom:1px solid var(--line)}
+  .fb .cn{font-family:var(--song);font-weight:600;font-size:26px;letter-spacing:.16em}
+  .fb .en{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--wood);margin-top:5px}
+  .fb p{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin-top:16px;max-width:30ch;line-height:1.9}
+  .fb .contact{margin-top:18px;font-family:var(--sans);font-size:14.5px;color:var(--ink);line-height:2}
+  .fb .contact b{color:var(--clay)}
+  .fcol h4{font-family:var(--song);font-weight:500;font-size:15px;letter-spacing:.14em;margin-bottom:18px}
+  .fcol a{display:block;font-family:var(--sans);font-size:14.5px;color:var(--ink-2);margin-bottom:12px}
+  .fcol a:hover{color:var(--clay)}
+  .foot-bot{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:.06em;flex-wrap:wrap;gap:10px}
+  .placeholder{color:var(--clay);font-style:normal}
+
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeScale{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+
+  @media(max-width:1024px){
+    .hero{grid-template-columns:1fr;gap:48px}
+    .hero-art{order:-1;max-width:520px}
+    .cats{grid-template-columns:repeat(2,1fr)}
+    .prods{grid-template-columns:repeat(2,1fr)}
+    .about-in{grid-template-columns:1fr;gap:44px}
+    .about-art{max-width:460px}
+    .why{grid-template-columns:repeat(2,1fr);gap:34px}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:680px){
+    .menu,.nav-r .call{display:none}
+    nav{padding:14px 20px}
+    .hero,.sect-head,.cats,.prods,.about-in,.why,.visit,footer{padding-left:20px;padding-right:20px}
+    .sect-head{flex-direction:column;align-items:flex-start;gap:10px;margin-top:64px}
+    .cats,.prods{grid-template-columns:1fr 1fr;gap:14px}
+    .why{grid-template-columns:1fr 1fr;gap:24px}
+    .foot-top{grid-template-columns:1fr;gap:30px}
+    .topbar{gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 公告條 -->
+<div class="topbar">
+  <span>家具買賣 &amp; 專業服務</span>
+  <span class="dot">·</span>
+  <span>來電諮詢　<a class="ph" href="tel:0229855348">02&nbsp;2985&nbsp;5348</a></span>
+  <span class="dot">·</span>
+  <span>歡迎來店選購</span>
+</div>
+
+<!-- 導覽 -->
+<header>
+  <nav>
+    <a class="logo" href="#"><span class="cn">大益家具</span><span class="en">Dà Yì Furniture</span></a>
+    <ul class="menu">
+      <li><a href="#cats">沙發</a></li>
+      <li><a href="#cats">餐桌椅</a></li>
+      <li><a href="#cats">床架床墊</a></li>
+      <li><a href="#cats">櫥櫃收納</a></li>
+      <li><a href="#about">關於大益</a></li>
+    </ul>
+    <div class="nav-r">
+      <span class="call">☎ <b>02 2985 5348</b></span>
+      <a class="cart" href="#">購物車 <span class="n">0</span></a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">在地家具行 · 用心挑選每一件</p>
+    <h1>
+      <span>樸實的價格，</span>
+      <span>住進<em>更舒服</em>的家。</span>
+    </h1>
+    <p class="desc">沙發、餐桌椅、床組到收納櫃——大益為你嚴選好用又耐看的家具，用實在的價格，把每一個家佈置得剛剛好。</p>
+    <div class="hero-cta">
+      <a href="#prods" class="btn btn-solid"><span>逛逛家具</span></a>
+      <a href="tel:0229855348" class="btn btn-ghost">來電諮詢 02 2985 5348</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img class="ph" src="https://images.pexels.com/photos/26546549/pexels-photo-26546549.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1200" alt="溫暖舒適的客廳家具佈置" loading="eager">
+    <span class="est">大　益　家　具</span>
+    <div class="hero-badge">
+      <div class="big">實在價</div>
+      <div class="sm">嚴選用料 · 用心售後</div>
+    </div>
+  </div>
+</section>
+
+<!-- 分類選購 -->
+<div class="sect-head" id="cats">
+  <div>
+    <span class="idx">— 01 / Shop by category</span>
+    <h2>挑選你需要的家具</h2>
+  </div>
+  <a class="more" href="#">全部商品 →</a>
+</div>
+<div class="cats">
+  <a class="cat" href="#">
+    <img src="https://images.pexels.com/photos/27459769/pexels-photo-27459769.jpeg?auto=compress&cs=tinysrgb&h=900&w=720" alt="沙發" loading="lazy">
+    <div class="label"><div class="t">沙發</div><div class="e">Sofas</div><span class="go">立即選購 →</span></div>
+  </a>
+  <a class="cat" href="#">
+    <img src="https://images.pexels.com/photos/18447739/pexels-photo-18447739.jpeg?auto=compress&cs=tinysrgb&h=900&w=720" alt="餐桌椅" loading="lazy">
+    <div class="label"><div class="t">餐桌椅</div><div class="e">Dining</div><span class="go">立即選購 →</span></div>
+  </a>
+  <a class="cat" href="#">
+    <img src="https://images.pexels.com/photos/34574606/pexels-photo-34574606.jpeg?auto=compress&cs=tinysrgb&h=900&w=720" alt="床架床墊" loading="lazy">
+    <div class="label"><div class="t">床架床墊</div><div class="e">Bedroom</div><span class="go">立即選購 →</span></div>
+  </a>
+  <a class="cat" href="#">
+    <img src="https://images.pexels.com/photos/34558080/pexels-photo-34558080.jpeg?auto=compress&cs=tinysrgb&h=900&w=720" alt="櫥櫃收納" loading="lazy">
+    <div class="label"><div class="t">櫥櫃收納</div><div class="e">Storage</div><span class="go">立即選購 →</span></div>
+  </a>
+</div>
+
+<!-- 精選商品 -->
+<div class="sect-head" id="prods">
+  <div>
+    <span class="idx">— 02 / This month's picks</span>
+    <h2>本月推薦</h2>
+  </div>
+  <a class="more" href="#">看更多新品 →</a>
+</div>
+<div class="prods" id="grid">
+  <a class="card" href="#">
+    <div class="card-img">
+      <span class="badge">熱賣</span>
+      <img src="https://images.pexels.com/photos/16558977/pexels-photo-16558977.jpeg?auto=compress&cs=tinysrgb&h=760&w=620" alt="三人布沙發" loading="lazy">
+      <span class="add">加入購物車</span>
+    </div>
+    <div class="card-meta">
+      <span class="cat-t">Sofa · 沙發</span>
+      <h3>暖陽三人布沙發</h3>
+      <p class="spec">耐磨透氣布 · 實木椅腳 · 多色可選</p>
+      <p class="price"><span class="cur">NT$</span>15,800<span class="old">NT$19,800</span></p>
+    </div>
+  </a>
+
+  <a class="card" href="#">
+    <div class="card-img">
+      <img src="https://images.pexels.com/photos/7538106/pexels-photo-7538106.jpeg?auto=compress&cs=tinysrgb&h=760&w=620" alt="實木餐桌椅組" loading="lazy">
+      <span class="add">加入購物車</span>
+    </div>
+    <div class="card-meta">
+      <span class="cat-t">Dining · 餐桌椅</span>
+      <h3>原木餐桌椅組</h3>
+      <p class="spec">一桌四椅 · 實木桌面 · 可訂尺寸</p>
+      <p class="price"><span class="cur">NT$</span>18,500</p>
+    </div>
+  </a>
+
+  <a class="card" href="#">
+    <div class="card-img">
+      <span class="badge soft">新品</span>
+      <img src="https://images.pexels.com/photos/34574606/pexels-photo-34574606.jpeg?auto=compress&cs=tinysrgb&h=760&w=620" alt="雙人床架" loading="lazy">
+      <span class="add">加入購物車</span>
+    </div>
+    <div class="card-meta">
+      <span class="cat-t">Bed · 床架</span>
+      <h3>簡約雙人床架</h3>
+      <p class="spec">5 尺標準雙人 · 軟靠背 · 附床底收納</p>
+      <p class="price"><span class="cur">NT$</span>9,800</p>
+    </div>
+  </a>
+
+  <a class="card" href="#">
+    <div class="card-img">
+      <img src="https://images.pexels.com/photos/34984437/pexels-photo-34984437.jpeg?auto=compress&cs=tinysrgb&h=760&w=620" alt="餐邊收納櫃" loading="lazy">
+      <span class="add">加入購物車</span>
+    </div>
+    <div class="card-meta">
+      <span class="cat-t">Storage · 收納</span>
+      <h3>木質餐邊收納櫃</h3>
+      <p class="spec">大容量 · 緩衝門片 · 客餐廳百搭</p>
+      <p class="price"><span class="cur">NT$</span>8,600</p>
+    </div>
+  </a>
+</div>
+
+<!-- 關於大益 -->
+<section class="about" id="about">
+  <div class="about-in">
+    <div class="about-art">
+      <img src="https://images.pexels.com/photos/6634282/pexels-photo-6634282.jpeg?auto=compress&cs=tinysrgb&h=1000&w=820" alt="大益家具門市一隅" loading="lazy">
+      <div class="seal">大益<br>家具行</div>
+    </div>
+    <div class="about-copy">
+      <span class="idx">— 關於大益</span>
+      <h2>把客戶的需要，<br>放在每一件家具裡。</h2>
+      <p>大益家具行源源不絕地在創新，以樸實的費用，帶給客戶全新的購買體驗。我們用心挑選好的家具材料、著重每一位客戶的需要、耐心處理客戶的每一個問題。</p>
+      <p>堅守這樣的理念，只為打造出更舒服的消費空間——讓你買得安心，住得舒心。</p>
+      <p class="sign">歡迎來店走走，或來電 <b>02 2985 5348</b> 與我們聊聊你的家。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 為什麼選大益 -->
+<section class="why">
+  <div class="item">
+    <div class="no">i</div>
+    <h4>樸實實在的價格</h4>
+    <p>不灌水、不浮報，把好家具用合理的價格交到你手上。</p>
+  </div>
+  <div class="item">
+    <div class="no">ii</div>
+    <h4>嚴選家具材料</h4>
+    <p>從用料到結構都親手把關，耐看耐用，陪你家裡好多年。</p>
+  </div>
+  <div class="item">
+    <div class="no">iii</div>
+    <h4>著重你的需要</h4>
+    <p>聽你怎麼用、住多大，幫你挑到最合適的那一件，不硬推。</p>
+  </div>
+  <div class="item">
+    <div class="no">iv</div>
+    <h4>耐心售後服務</h4>
+    <p>買前到買後，有任何問題都耐心處理，買得安心最重要。</p>
+  </div>
+</section>
+
+<!-- 來店 CTA -->
+<section class="visit">
+  <p class="k">家具買賣 · 專業服務</p>
+  <h2>想看實品？歡迎來店坐坐。</h2>
+  <p class="ph">☎ 02 2985 5348</p>
+  <p class="note">門市地址與營業時間：<span class="placeholder">［ 待大益補上 ］</span>　·　歡迎先來電預約</p>
+  <a href="tel:0229855348" class="btn btn-solid"><span>立即來電諮詢</span></a>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="foot-top">
+    <div class="fb">
+      <div class="cn">大益家具</div>
+      <div class="en">Dà Yì Furniture</div>
+      <p>樸實的價格，更舒服的家。家具買賣 &amp; 專業服務。</p>
+      <div class="contact">
+        ☎ 電話　<b>02 2985 5348</b><br>
+        ⌂ 門市　<span class="placeholder">［ 地址待補 ］</span><br>
+        ⏰ 營業　<span class="placeholder">［ 時間待補 ］</span>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>選購家具</h4>
+      <a href="#">沙發</a><a href="#">餐桌椅</a><a href="#">床架床墊</a><a href="#">櫥櫃收納</a><a href="#">茶几・電視櫃</a>
+    </div>
+    <div class="fcol">
+      <h4>服務</h4>
+      <a href="#">關於大益</a><a href="#">配送與安裝</a><a href="#">訂製諮詢</a><a href="#">售後服務</a><a href="#">來店預約</a>
+    </div>
+    <div class="fcol">
+      <h4>聯絡我們</h4>
+      <a href="tel:0229855348">電話訂購</a><a href="#">Facebook 粉絲專頁</a><a href="#">LINE 線上諮詢</a><a href="#">門市地圖</a>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 大益家具行．保留一切權利．</span>
+    <span>樸實 · 用心 · 舒服的家</span>
+  </div>
+</footer>
+
+<script>
+  const cards=document.querySelectorAll('.card');
+  const io=new IntersectionObserver((es)=>{
+    es.forEach((e)=>{
+      if(e.isIntersecting){
+        const idx=[...cards].indexOf(e.target);
+        e.target.style.animationDelay=(idx%4)*0.1+'s';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15});
+  cards.forEach(c=>io.observe(c));
+</script>
+</body>
+</html>
